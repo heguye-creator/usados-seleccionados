@@ -1,0 +1,26 @@
+{
+  "name": "usados-seleccionados",
+  "version": "1.0.0",
+  "description": "Sistema integral para agencia de autos usados (inventario, clientes, ventas, dashboard).",
+  "main": "server/index.js",
+  "type": "module",
+  "scripts": {
+    "dev": "NODE_ENV=development node server/index.js",
+    "start": "NODE_ENV=production node server/index.js",
+    "initdb": "node server/scripts/initdb.js"
+  },
+  "keywords": [],
+  "author": "Esteban G. Heguy (propietario del c\u00f3digo)",
+  "license": "MIT",
+  "dependencies": {
+    "bcryptjs": "^2.4.3",
+    "cors": "^2.8.5",
+    "dotenv": "^16.4.5",
+    "express": "^4.19.2",
+    "helmet": "^7.1.0",
+    "jsonwebtoken": "^9.0.2",
+    "pg": "^8.11.5",
+    "pg-hstore": "^2.3.4",
+    "sequelize": "^6.37.3"
+  }
+}

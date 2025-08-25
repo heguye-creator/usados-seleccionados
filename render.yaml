@@ -1,0 +1,38 @@
+services:
+  - type: web
+    name: usados-seleccionados
+    env: node
+    plan: free
+    buildCommand: "npm install"
+    startCommand: "npm start"
+    envVars:
+      - key: PORT
+        value: 8080
+      - key: NODE_ENV
+        value: production
+      - key: JWT_SECRET
+        generateValue: true
+      - key: DB_HOST
+        fromDatabase:
+          name: usados-postgres
+          property: host
+      - key: DB_PORT
+        fromDatabase:
+          name: usados-postgres
+          property: port
+      - key: DB_NAME
+        fromDatabase:
+          name: usados-postgres
+          property: database
+      - key: DB_USER
+        fromDatabase:
+          name: usados-postgres
+          property: user
+      - key: DB_PASSWORD
+        fromDatabase:
+          name: usados-postgres
+          property: password
+
+databases:
+  - name: usados-postgres
+    plan: free
