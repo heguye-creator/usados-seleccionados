@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Usados Seleccionados - Sistema</title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <header class="app-header">
+    <div class="title">🚗 USADOS SELECCIONADOS</div>
+    <div id="userInfo"></div>
+  </header>
+
+  <main class="container">
+    <nav class="tabs">
+      <button class="tab" data-view="dashboard">Dashboard</button>
+      <button class="tab" data-view="vehicles">Inventario</button>
+      <button class="tab" data-view="clients">Clientes</button>
+      <button class="tab" data-view="sales">Ventas</button>
+    </nav>
+
+    <section id="loginView" class="card">
+      <h2>Ingresar</h2>
+      <form id="loginForm">
+        <label>Email <input type="email" name="email" value="admin@usados.com" required></label>
+        <label>Contraseña <input type="password" name="password" value="admin123" required></label>
+        <button>Entrar</button>
+      </form>
+    </section>
+
+    <section id="dashboard" class="view hidden">
+      <div class="grid3">
+        <div class="stat"><div id="statTotal" class="stat-number">0</div><div>Vehículos en Stock</div></div>
+        <div class="stat"><div id="statDisponibles" class="stat-number">0</div><div>Disponibles</div></div>
+        <div class="stat"><div id="statVendidosMes" class="stat-number">0</div><div>Vendidos este Mes</div></div>
+      </div>
+    </section>
+
+    <section id="vehicles" class="view hidden">
+      <div class="toolbar">
+        <button id="btnNewVehicle">+ Nuevo Vehículo</button>
+        <input type="text" id="searchVehicle" placeholder="Buscar por marca, modelo...">
+      </div>
+      <table id="tblVehicles"></table>
+    </section>
+
+    <section id="clients" class="view hidden">
+      <div class="toolbar">
+        <button id="btnNewClient">+ Nuevo Cliente</button>
+        <input type="text" id="searchClient" placeholder="Buscar cliente...">
+      </div>
+      <table id="tblClients"></table>
+    </section>
+
+    <section id="sales" class="view hidden">
+      <div class="toolbar">
+        <button id="btnNewSale">+ Registrar Venta</button>
+      </div>
+      <table id="tblSales"></table>
+    </section>
+  </main>
+
+  <div id="modal" class="modal hidden">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h3 id="modalTitle">Modal</h3>
+        <button id="modalClose">✕</button>
+      </div>
+      <div id="modalBody"></div>
+    </div>
+  </div>
+
+  <script src="/main.js"></script>
+</body>
+</html>
